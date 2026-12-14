@@ -1,0 +1,6 @@
+{
+  "name": "InternPilot AI",
+  "description": "Agentic AI internship discovery, matching, company verification, resume tailoring, and application tracking platform for Indian college students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

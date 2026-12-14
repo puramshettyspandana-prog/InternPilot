@@ -1,0 +1,358 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated student account record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "UploadedResume": {
+      "title": "UploadedResume",
+      "description": "Immutable original uploaded resume file metadata and extracted raw text.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "uid": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "fileType": { "type": "string", "enum": ["pdf", "docx", "doc"] },
+        "fileSizeBytes": { "type": "integer" },
+        "rawText": { "type": "string", "maxLength": 45000 },
+        "verifiedByUser": { "type": "boolean" },
+        "uploadedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "fileName", "fileType", "fileSizeBytes", "rawText", "verifiedByUser", "uploadedAt", "updatedAt"]
+    },
+    "ResumeExtractedData": {
+      "title": "ResumeExtractedData",
+      "description": "Structured fields extracted strictly from the uploaded resume.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "resumeId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "college": { "type": "string", "maxLength": 200 },
+        "degree": { "type": "string", "maxLength": 100 },
+        "branch": { "type": "string", "maxLength": 100 },
+        "graduationYear": { "type": "integer" },
+        "cgpa": { "type": "number" },
+        "technicalSkills": { "type": "array" },
+        "programmingLanguages": { "type": "array" },
+        "projects": { "type": "array" },
+        "internshipExperience": { "type": "array" },
+        "certifications": { "type": "array" },
+        "achievements": { "type": "array" },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "missingOrUnclearFields": { "type": "array" },
+        "confirmedByUser": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "resumeId", "confirmedByUser", "updatedAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Verified academic and career preferences derived from uploaded resume.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "college": { "type": "string", "maxLength": 200 },
+        "degree": { "type": "string", "maxLength": 100 },
+        "branch": { "type": "string", "maxLength": 100 },
+        "graduationYear": { "type": "integer" },
+        "cgpa": { "type": "number" },
+        "skills": { "type": "array" },
+        "programmingLanguages": { "type": "array" },
+        "preferredRoles": { "type": "array" },
+        "preferredLocations": { "type": "array" },
+        "expectedStipend": { "type": "integer" },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "resumeFileName": { "type": "string", "maxLength": 200 },
+        "resumeText": { "type": "string", "maxLength": 45000 },
+        "projectsSummary": { "type": "string", "maxLength": 10000 },
+        "certifications": { "type": "array" },
+        "achievements": { "type": "array" },
+        "experienceSummary": { "type": "string", "maxLength": 8000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "degree", "branch", "graduationYear", "updatedAt"]
+    },
+    "AutoApplySettings": {
+      "title": "AutoApplySettings",
+      "description": "Student-configured thresholds and constraints for automated application workflows.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "enabled": { "type": "boolean" },
+        "minMatchScore": { "type": "integer" },
+        "minStipend": { "type": "integer" },
+        "preferredDomains": { "type": "array" },
+        "preferredLocations": { "type": "array" },
+        "maxApplicationsPerDay": { "type": "integer" },
+        "excludedCompanies": { "type": "array" },
+        "workModePreference": { "type": "string", "enum": ["Remote", "Hybrid", "Onsite", "Any"] },
+        "paidOnly": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "enabled", "minMatchScore", "minStipend", "maxApplicationsPerDay", "workModePreference", "paidOnly", "updatedAt"]
+    },
+    "ConnectedAccount": {
+      "title": "ConnectedAccount",
+      "description": "Explicitly consented external monitoring or portal account integration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "uid": { "type": "string", "maxLength": 128 },
+        "provider": { "type": "string", "enum": ["gmail_imap", "browser_session", "portal_api"] },
+        "label": { "type": "string", "maxLength": 120 },
+        "accountIdentifier": { "type": "string", "maxLength": 200 },
+        "permissionGranted": { "type": "boolean" },
+        "scopes": { "type": "array" },
+        "status": { "type": "string", "enum": ["Connected", "Revoked"] },
+        "connectedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "provider", "label", "permissionGranted", "status", "connectedAt", "updatedAt"]
+    },
+    "Internship": {
+      "title": "Internship",
+      "description": "Real internship opportunity discovered across Indian portals and company career sites.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "company": { "type": "string", "maxLength": 120 },
+        "companyDomain": { "type": "string", "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 120 },
+        "workMode": { "type": "string", "enum": ["Remote", "Hybrid", "Onsite"] },
+        "domain": { "type": "string", "maxLength": 80 },
+        "stipendAmount": { "type": "integer" },
+        "stipendType": { "type": "string", "enum": ["Paid", "Unpaid", "Unknown"] },
+        "stipendLabel": { "type": "string", "maxLength": 80 },
+        "duration": { "type": "string", "maxLength": 60 },
+        "eligibility": { "type": "string", "maxLength": 240 },
+        "branches": { "type": "array" },
+        "graduationYears": { "type": "array" },
+        "cgpaRequired": { "type": "number" },
+        "skillsRequired": { "type": "array" },
+        "description": { "type": "string", "maxLength": 6000 },
+        "source": { "type": "string", "maxLength": 80 },
+        "applyUrl": { "type": "string", "maxLength": 500 },
+        "automationSupported": { "type": "boolean" },
+        "deadline": { "type": "string", "maxLength": 40 },
+        "discoveryDate": { "type": "string", "maxLength": 40 },
+        "verificationStatus": { "type": "string", "enum": ["Verified", "Needs Review", "Suspicious"] },
+        "verificationSummary": { "type": "string", "maxLength": 1000 },
+        "redFlags": { "type": "array" },
+        "discoveredByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "company", "location", "workMode", "stipendType", "stipendLabel", "duration", "source", "applyUrl", "verificationStatus", "discoveredByUid", "createdAt"]
+    },
+    "Company": {
+      "title": "Company",
+      "description": "Company verification record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "domain": { "type": "string", "maxLength": 160 },
+        "website": { "type": "string", "maxLength": 300 },
+        "verificationStatus": { "type": "string", "enum": ["Verified", "Needs Review", "Suspicious"] },
+        "trustSignals": { "type": "array" },
+        "redFlags": { "type": "array" },
+        "summary": { "type": "string", "maxLength": 1500 },
+        "checkedByUid": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "verificationStatus", "summary", "checkedByUid", "updatedAt"]
+    },
+    "MatchScore": {
+      "title": "MatchScore",
+      "description": "AI compatibility score and eligibility assessment against uploaded resume.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "internshipId": { "type": "string", "maxLength": 128 },
+        "score": { "type": "integer" },
+        "eligible": { "type": "boolean" },
+        "eligibilityReason": { "type": "string", "maxLength": 500 },
+        "matchedSkills": { "type": "array" },
+        "missingSkills": { "type": "array" },
+        "explanation": { "type": "string", "maxLength": 2000 },
+        "computedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "internshipId", "score", "eligible", "explanation", "computedAt"]
+    },
+    "TailoredResume": {
+      "title": "TailoredResume",
+      "description": "Internship-specific tailored resume copy and truthful cover letter.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "sourceResumeId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "originalText": { "type": "string", "maxLength": 45000 },
+        "tailoredText": { "type": "string", "maxLength": 45000 },
+        "coverLetter": { "type": "string", "maxLength": 10000 },
+        "targetInternshipId": { "type": "string", "maxLength": 128 },
+        "targetCompany": { "type": "string", "maxLength": 120 },
+        "targetRole": { "type": "string", "maxLength": 160 },
+        "highlightedSkills": { "type": "array" },
+        "missingKeywords": { "type": "array" },
+        "improvements": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "originalText", "tailoredText", "createdAt", "updatedAt"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Tracked internship application with verified status, reference ID, and audit history.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "internshipId": { "type": "string", "maxLength": 128 },
+        "companyName": { "type": "string", "maxLength": 120 },
+        "roleTitle": { "type": "string", "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 120 },
+        "stipendLabel": { "type": "string", "maxLength": 80 },
+        "sourcePortal": { "type": "string", "maxLength": 80 },
+        "applyUrl": { "type": "string", "maxLength": 500 },
+        "referenceId": { "type": "string", "maxLength": 120 },
+        "resumeUsed": { "type": "string", "maxLength": 200 },
+        "tailoredResumeId": { "type": "string", "maxLength": 128 },
+        "coverLetter": { "type": "string", "maxLength": 10000 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Applied",
+            "Submitted Successfully",
+            "Under Review",
+            "Shortlisted",
+            "Assessment Received",
+            "Interview Scheduled",
+            "Selected",
+            "Offer Received",
+            "Rejected",
+            "Application Failed",
+            "Action Required",
+            "Unconfirmed"
+          ]
+        },
+        "matchScore": { "type": "integer" },
+        "draftAnswers": { "type": "string", "maxLength": 10000 },
+        "userApproved": { "type": "boolean" },
+        "portalConfirmed": { "type": "boolean" },
+        "actionRequiredReason": { "type": "string", "maxLength": 500 },
+        "appliedDate": { "type": "string", "maxLength": 40 },
+        "lastVerifiedUpdate": { "type": "string", "maxLength": 40 },
+        "followUpDate": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "history": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "internshipId", "companyName", "roleTitle", "status", "userApproved", "portalConfirmed", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification for status changes, deadlines, selections, and actions required.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 500 },
+        "type": { "type": "string", "enum": ["deadline", "followup", "discovery", "verification", "application", "selection"] },
+        "read": { "type": "boolean" },
+        "internshipId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "message", "type", "read", "createdAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Workspace preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "paidOnlyDefault": { "type": "boolean" },
+        "deadlineReminderDays": { "type": "integer" },
+        "tailoringTone": { "type": "string", "enum": ["Concise", "Technical", "Impact-Driven"] },
+        "preferredSources": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "theme", "paidOnlyDefault", "deadlineReminderDays", "tailoringTone", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user account root document."
+    },
+    "/users/{userId}/uploadedResumes/{resumeId}": {
+      "schema": { "$ref": "#/entities/UploadedResume" },
+      "description": "Original immutable uploaded resume file and raw text."
+    },
+    "/users/{userId}/extractedData/{extractId}": {
+      "schema": { "$ref": "#/entities/ResumeExtractedData" },
+      "description": "Extracted structured resume fields pending/confirmed by user."
+    },
+    "/users/{userId}/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Verified student academic profile and career targets."
+    },
+    "/users/{userId}/autoApplySettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AutoApplySettings" },
+      "description": "Auto Apply agent rules and daily limits."
+    },
+    "/users/{userId}/connectedAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/ConnectedAccount" },
+      "description": "Explicitly authorized external monitoring accounts."
+    },
+    "/users/{userId}/resumes/{resumeId}": {
+      "schema": { "$ref": "#/entities/TailoredResume" },
+      "description": "Tailored resume copies and job-specific cover letters."
+    },
+    "/users/{userId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Tracked applications and status history."
+    },
+    "/users/{userId}/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchScore" },
+      "description": "AI match scores and eligibility reasoning."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "In-app notifications."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "User workspace preferences."
+    },
+    "/internships/{internshipId}": {
+      "schema": { "$ref": "#/entities/Internship" },
+      "description": "Real discovered internship listings."
+    },
+    "/companies/{companyId}": {
+      "schema": { "$ref": "#/entities/Company" },
+      "description": "Company verification records."
+    }
+  }
+}
